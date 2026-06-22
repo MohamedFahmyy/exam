@@ -1,0 +1,313 @@
+/* EliteHomes Custom Stylesheet */
+
+:root {
+  --primary-violet: #7c3aed;
+  --primary-violet-hover: #6d28d9;
+  --primary-violet-light: #ede9fe;
+  --primary-violet-bg: #f5f3ff;
+  
+  --secondary-purple: #9333ea;
+  --secondary-purple-hover: #7e22ce;
+  --secondary-purple-bg: #faf5ff;
+  
+  --accent-amber: #f59e0b;
+  --accent-amber-hover: #d97706;
+  --accent-amber-bg: #fef3c7;
+  
+  --accent-green: #16a34a;
+  --accent-green-hover: #15803d;
+  --accent-green-bg: #dcfce7;
+  
+  --accent-pink: #db2777;
+  --accent-pink-hover: #be185d;
+  --accent-pink-bg: #fdf2f8;
+
+  --accent-indigo: #4f46e5;
+  --accent-indigo-hover: #4338ca;
+  --accent-indigo-bg: #e0e7ff;
+  
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  
+  --body-bg: #FAFAF9;
+  --font-inter: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--font-inter);
+  background-color: var(--body-bg);
+  color: var(--slate-700);
+  overflow-x: hidden;
+}
+
+/* Custom Selection styling */
+::selection {
+  background-color: #c084fc;
+  color: #ffffff;
+}
+
+/* Typography Extensions */
+.font-black {
+  font-weight: 900;
+}
+
+/* Text color utility classes using custom tokens */
+.text-slate-900 { color: var(--slate-900) !important; }
+.text-slate-800 { color: var(--slate-800) !important; }
+.text-slate-700 { color: var(--slate-700) !important; }
+.text-slate-600 { color: var(--slate-600) !important; }
+.text-slate-500 { color: var(--slate-500) !important; }
+.text-slate-400 { color: var(--slate-400) !important; }
+
+/* Testimonial blockquote — force black text */
+#testimonialCarousel blockquote {
+  color: #111111 !important;
+}
+
+/* Text Gradients */
+.text-gradient-primary {
+  background: linear-gradient(135deg, var(--primary-violet) 0%, var(--secondary-purple) 60%, var(--accent-amber) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-faq {
+  background: linear-gradient(135deg, var(--primary-violet) 0%, #6d28d9 50%, var(--secondary-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-gradient-header-purple {
+  background: linear-gradient(to right, #4d179acc, #59168bcc);
+}
+
+.bg-gradient-violet-purple {
+  background: linear-gradient(135deg, var(--primary-violet) 0%, var(--secondary-purple) 100%);
+}
+
+.bg-gradient-pink-amber {
+  background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-amber) 100%);
+}
+
+.bg-gradient-amber-yellow {
+  background: linear-gradient(135deg, #f59e0b 0%, #eab308 100%);
+}
+
+/* Card Micro-interactions & Shadows */
+.premium-card {
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+.premium-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.hover-scale-img img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-scale-img:hover img {
+  transform: scale(1.08);
+}
+
+/* Navigation Links */
+.nav-link {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--primary-violet);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary-violet) !important;
+}
+
+/* Mega Menu Styles using Bootstrap Dropdown */
+#desktop-mega-menu.dropdown-menu {
+  position: absolute !important;
+  top: 100% !important;
+  left: 50% !important;
+  transform: translateX(-50%) translateY(10px) !important;
+  width: 1100px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--slate-200);
+  z-index: 1000;
+  padding: 24px;
+  margin-top: 10px;
+  display: none;
+}
+
+#desktop-mega-menu.dropdown-menu.show {
+  display: block !important;
+}
+
+/* Search bar styling */
+.search-input-focus:focus {
+  outline: none;
+  border-color: var(--primary-violet) !important;
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15) !important;
+}
+
+/* Services Tabs Styles */
+.tab-button {
+  border-bottom: 2px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.tab-button.active {
+  color: var(--primary-violet) !important;
+  border-bottom-color: var(--primary-violet) !important;
+  background-color: var(--primary-violet-bg) !important;
+}
+
+/* Accordion Custom styling overrides */
+.accordion-button::after {
+  display: none !important;
+}
+
+.accordion-button.collapsed .fa-chevron-down {
+  transform: rotate(0deg);
+}
+
+.accordion-button:not(.collapsed) .fa-chevron-down {
+  transform: rotate(180deg);
+}
+
+.accordion-button .fa-chevron-down {
+  transition: transform 0.3s ease;
+}
+
+.accordion-button:focus {
+  box-shadow: none !important;
+}
+
+.accordion-item {
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+/* Testimonial Carousel indicators */
+.carousel-indicators {
+  position: static !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  background-color: rgba(255, 255, 255, 0.3) !important;
+  border: none !important;
+  padding: 0 !important;
+  transition: all 0.3s ease !important;
+  opacity: 1 !important;
+}
+
+.carousel-indicators .active {
+  background-color: #ffffff !important;
+  transform: scale(1.2) !important;
+}
+
+/* Custom premium-slider control buttons */
+.carousel-control-prev-custom,
+.carousel-control-next-custom {
+  background-color: rgba(255, 255, 255, 0.15);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  border: 0;
+  transition: background-color 0.25s ease;
+}
+
+.carousel-control-prev-custom:hover,
+.carousel-control-next-custom:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+/* Backdrop blur support */
+.backdrop-blur-sm {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Inputs, buttons and fields styling */
+.form-input-custom {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 16px;
+  transition: all 0.2s ease;
+}
+
+.form-input-custom:focus {
+  background-color: #ffffff;
+  border-color: var(--primary-violet);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15);
+}
+
+.custom-button {
+  background: linear-gradient(to right, var(--primary-violet), var(--secondary-purple));
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.custom-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(124, 58, 237, 0.4);
+}
+
+.custom-button:active {
+  transform: translateY(0);
+}
+
+/* Responsive Overrides */
+@media (max-width: 1200px) {
+  #desktop-mega-menu.dropdown-menu {
+    width: 950px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .nav-link::after {
+    display: none;
+  }
+}
